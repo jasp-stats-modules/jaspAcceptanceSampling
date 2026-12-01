@@ -22,8 +22,13 @@ DecideVariableLots(
   sampleSize = 24,
   sampleStatistics = TRUE,
   upperSpecificationLimit = FALSE,
-  upperSpecificationLimitValue = 1
+  upperSpecificationLimitValue = 1,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Accept/Reject Lots (k-method)

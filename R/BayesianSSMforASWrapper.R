@@ -69,6 +69,8 @@
 #' @param settingsAcceptanceThreshold, Acceptance threshold a (default 0.10). Consider to Accept when H &lt; a, where H is the posterior predictive probability that the total defects in the current lot exceed RQL times its size.
 #' @param settingsRejectableQualityLevel, Rejectable quality level (RQL), also called the lot tolerance percent defective (LTPD). Enter a proportion between 0 and 1 (for example, 0.10 means 10%).
 #' @param settingsRejectionThreshold, Rejection threshold r (default 0.05). Consider to Reject when H &gt; a and L &lt; r, where H is the posterior predictive probability that total defects exceed RQL times the lot size and L is the probability that they are below AQL times the lot size. Equality to the acceptance threshold gives Continue.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 BayesianSSMforAS <- function(
           data = NULL,
           version = "1",
@@ -103,9 +105,15 @@ BayesianSSMforAS <- function(
           settingsAcceptableQualityLevel = 0.05,
           settingsAcceptanceThreshold = 0.1,
           settingsRejectableQualityLevel = 0.1,
-          settingsRejectionThreshold = 0.05) {
+          settingsRejectionThreshold = 0.05,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to BayesianSSMforAS must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("BayesianSSMforAS has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

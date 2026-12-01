@@ -62,6 +62,8 @@
 #' Also called the lot tolerance percent defective (LTPD). Enter a proportion between 0 and 1 (for example, 0.10 means 10%).
 #' @param planningThreeHypothesisBayesFactorTable, Show Bayes-factor comparisons for the Good, Middle and Bad regions defined by AQL and RQL.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 BayesianSampling <- function(
           data = NULL,
           version = "1",
@@ -87,9 +89,15 @@ BayesianSampling <- function(
           planningRejectableQualityLevel = 0.15,
           planningThreeHypothesisBayesFactorTable = FALSE,
           plotHeight = 320,
-          plotWidth = 480) {
+          plotWidth = 480,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to BayesianSampling must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("BayesianSampling has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

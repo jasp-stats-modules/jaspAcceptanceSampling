@@ -29,7 +29,8 @@ BayesianSampling(
   planningRejectableQualityLevel = 0.15,
   planningThreeHypothesisBayesFactorTable = FALSE,
   plotHeight = 320,
-  plotWidth = 480
+  plotWidth = 480,
+  ...
 )
 }
 \arguments{
@@ -94,6 +95,9 @@ Also called the lot tolerance percent defective (LTPD). Enter a proportion betwe
 
 \item{planningThreeHypothesisBayesFactorTable, }{Show Bayes-factor comparisons for the Good, Middle and Bad regions defined by AQL and RQL.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bayesian Sampling supports Bayesian planning and inference for acceptance sampling with a Beta prior on the lot proportion defective. The procedure text describes the hypotheses and workflow. Planning finds candidate sampling plans; inference updates the selected prior using the observed sample and predicts defects in the lot.

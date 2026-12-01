@@ -22,8 +22,13 @@ CreateAttributePlan(
   proportionNonconformingStep = 0.01,
   proportionNonconformingTo = 0.15,
   rejectableQualityLevel = 0.15,
-  summaryTable = FALSE
+  summaryTable = FALSE,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Create Attribute Plan

@@ -38,7 +38,8 @@ BayesianSSMforAS(
   settingsAcceptableQualityLevel = 0.05,
   settingsAcceptanceThreshold = 0.1,
   settingsRejectableQualityLevel = 0.1,
-  settingsRejectionThreshold = 0.05
+  settingsRejectionThreshold = 0.05,
+  ...
 )
 }
 \arguments{
@@ -119,6 +120,9 @@ Defaults to \code{TRUE}.}
 \item{settingsRejectableQualityLevel, }{Rejectable quality level (RQL), also called the lot tolerance percent defective (LTPD). Enter a proportion between 0 and 1 (for example, 0.10 means 10%).}
 
 \item{settingsRejectionThreshold, }{Rejection threshold r (default 0.05). Consider to Reject when H &gt; a and L &lt; r, where H is the posterior predictive probability that total defects exceed RQL times the lot size and L is the probability that they are below AQL times the lot size. Equality to the acceptance threshold gives Continue.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 *Bayesian State-Space Sampling* performs acceptance sampling with a Bayesian state-space model for defect rates over lots.
