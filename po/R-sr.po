@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspAcceptanceSampling 0.19.2\n"
-"POT-Creation-Date: 2026-11-14 04:40\n"
+"POT-Creation-Date: 2026-12-05 04:41\n"
 "PO-Revision-Date: 2025-04-02 18:58+0000\n"
 "Last-Translator: Marko Bojović <bojovicmarko@outlook.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/jasp/"
@@ -382,7 +382,7 @@ msgid ""
 "coefficients. Inspect the sampling diagnostics."
 msgstr ""
 
-msgid "Defect Rate Over Time"
+msgid "Latent State Trajectory"
 msgstr ""
 
 msgid "Lot"

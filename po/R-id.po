@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspAcceptanceSampling 0.95.5\n"
-"POT-Creation-Date: 2026-11-14 04:40\n"
+"POT-Creation-Date: 2026-12-05 04:41\n"
 "PO-Revision-Date: 2026-07-02 11:08+0000\n"
 "Last-Translator: Zahid Rizky Fakhri <zahidrizkyfakhri@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/jasp/"
@@ -384,8 +384,8 @@ msgid ""
 "coefficients. Inspect the sampling diagnostics."
 msgstr ""
 
-msgid "Defect Rate Over Time"
-msgstr "Tingkat Cacat Seiring Waktu"
+msgid "Latent State Trajectory"
+msgstr ""
 
 msgid "Lot"
 msgstr "Lot"
@@ -1130,6 +1130,9 @@ msgstr ""
 
 msgid "<u>Decision:</u> <b>%s</b> lot."
 msgstr "<u>Keputusan:</u> <b>%s</b> lot."
+
+#~ msgid "Defect Rate Over Time"
+#~ msgstr "Tingkat Cacat Seiring Waktu"
 
 #~ msgid "Sample size"
 #~ msgstr "Ukuran sampel"

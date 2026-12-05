@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspAcceptanceSampling 0.16.4\n"
-"POT-Creation-Date: 2026-11-14 04:40\n"
+"POT-Creation-Date: 2026-12-05 04:41\n"
 "PO-Revision-Date: 2026-08-30 05:51+0000\n"
 "Last-Translator: Johannes Keyser <joke@fsfe.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/jasp/"
@@ -391,8 +391,8 @@ msgid ""
 "coefficients. Inspect the sampling diagnostics."
 msgstr ""
 
-msgid "Defect Rate Over Time"
-msgstr "Fehlerrate im Zeitverlauf"
+msgid "Latent State Trajectory"
+msgstr ""
 
 msgid "Lot"
 msgstr "Los"
@@ -1158,6 +1158,9 @@ msgstr ""
 
 msgid "<u>Decision:</u> <b>%s</b> lot."
 msgstr "<u>Entscheidung:</u> <b>%s</b> Los."
+
+#~ msgid "Defect Rate Over Time"
+#~ msgstr "Fehlerrate im Zeitverlauf"
 
 #~ msgid "Sample size"
 #~ msgstr "Stichprobenumfang"

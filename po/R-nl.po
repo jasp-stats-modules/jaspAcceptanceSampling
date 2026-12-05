@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspAcceptanceSampling 0.17.0\n"
-"POT-Creation-Date: 2026-11-14 04:40\n"
+"POT-Creation-Date: 2026-12-05 04:41\n"
 "PO-Revision-Date: 2024-05-23 21:53+0000\n"
 "Last-Translator: Koen Derks <koen-derks@hotmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/jasp/"
@@ -389,8 +389,8 @@ msgid ""
 "coefficients. Inspect the sampling diagnostics."
 msgstr ""
 
-msgid "Defect Rate Over Time"
-msgstr "Defectpercentage over de tijd"
+msgid "Latent State Trajectory"
+msgstr ""
 
 msgid "Lot"
 msgstr "Partij"
@@ -1136,6 +1136,9 @@ msgstr ""
 
 msgid "<u>Decision:</u> <b>%s</b> lot."
 msgstr "<u>Beslissing:</u> <b>%s</b> lot."
+
+#~ msgid "Defect Rate Over Time"
+#~ msgstr "Defectpercentage over de tijd"
 
 #~ msgid "Sample size"
 #~ msgstr "Steekproefgrootte"

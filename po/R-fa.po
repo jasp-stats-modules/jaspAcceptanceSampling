@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspAcceptanceSampling 0.96.4\n"
-"POT-Creation-Date: 2026-11-14 04:40\n"
+"POT-Creation-Date: 2026-12-05 04:41\n"
 "PO-Revision-Date: 2026-09-14 02:27+0000\n"
 "Last-Translator: Sohrab Delshad <sdel4030@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/jasp/"
@@ -383,8 +383,8 @@ msgid ""
 "coefficients. Inspect the sampling diagnostics."
 msgstr ""
 
-msgid "Defect Rate Over Time"
-msgstr "نرخ نقص در طول زمان"
+msgid "Latent State Trajectory"
+msgstr ""
 
 msgid "Lot"
 msgstr "محموله"
@@ -1119,6 +1119,9 @@ msgstr ""
 
 msgid "<u>Decision:</u> <b>%s</b> lot."
 msgstr "<u>تصمیم:</u> <b>%s</b> محموله."
+
+#~ msgid "Defect Rate Over Time"
+#~ msgstr "نرخ نقص در طول زمان"
 
 #~ msgid "Sample size"
 #~ msgstr "اندازه نمونه"
