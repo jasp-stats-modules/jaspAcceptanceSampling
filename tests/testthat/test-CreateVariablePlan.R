@@ -21,14 +21,16 @@ test_that("Create variable plan - plan table match", {
   # 1.1 SD known
   options$historicalSdKnown <- TRUE
   results <- jaspTools::runAnalysis("CreateVariablePlan", "test.csv", options)
-  varTableKnown <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(varTableKnown, list(24, 1.309))
+  snapshotTableNode <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_plan_table"]]
+  varTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-variable-plan-plan")
 
   # 1.2 SD unknown
   options$historicalSdKnown <- FALSE
   results <- jaspTools::runAnalysis("CreateVariablePlan", "test.csv", options)
-  varTableUnknown <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(varTableUnknown, list(44, 1.311))
+  snapshotTableNode <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_plan_table"]]
+  varTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-variable-plan-plan-2")
 })
 
 ##---------------------------------------------------------------
@@ -52,18 +54,16 @@ test_that("Create plan - summary table match", {
   # 2.1 SD known
   options$historicalSdKnown <- TRUE
   results <- jaspTools::runAnalysis("CreateVariablePlan", "test.csv", options)
-  summaryTableKnown <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTableKnown, list(
-    0.05, 0.85, 0.2, 0.3614, 0.25, 0.2597, 0.3, 0.1829, 0.35, 0.1261, 0.35, 0.1261, 0.4, 0.0848, 0.45, 0.0554, 0.5, 0.035, 0.55,
-    0.0212, 0.6, 0.0122, 0.65, 0.0066, 0.7, 0.0033, 0.75, 0.0014, 0.8, 5e-04))
+  snapshotTableNode <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_summaryTable"]]
+  summaryTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-summary")
   
   # 2.2 SD unknown
   options$historicalSdKnown <- FALSE
   results <- jaspTools::runAnalysis("CreateVariablePlan", "test.csv", options)
-  summaryTableUnknown <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTableUnknown, list(
-    0.05, 0.85, 0.2, 0.4276, 0.25, 0.3283, 0.3, 0.2475, 0.35, 0.1827, 0.35, 0.1827, 0.4, 0.1317, 0.45, 0.0923, 0.5, 0.0625, 0.55,
-    0.0407, 0.6, 0.0252, 0.65, 0.0147, 0.7, 0.0079, 0.75, 0.0038, 0.8, 0.0015))
+  snapshotTableNode <- results[["results"]][["createVarContainer"]][["collection"]][["createVarContainer_summaryTable"]]
+  summaryTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-summary-2")
 })
 
 ##----------------------------------------------------------------

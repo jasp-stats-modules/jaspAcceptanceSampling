@@ -1,0 +1,32 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "table_1_col_1": "Sample Size",
+      "table_1_col_2": 250
+    },
+    {
+      "table_1_col_1": "Acceptance Number",
+      "table_1_col_2": 10
+    }
+  ],
+  "footnotes": [],
+  "name": "singleContainer_plan_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "table_1_col_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "table_1_col_2",
+        "title": "Value",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Acceptance Sampling Plan"
+}

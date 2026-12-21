@@ -1,0 +1,68 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col_1": "Sample Size (n)",
+      "col_2": "30"
+    },
+    {
+      "col_1": "Defectives (d)",
+      "col_2": "0"
+    },
+    {
+      "col_1": "Acceptance Number (c)",
+      "col_2": "1"
+    },
+    {
+      "col_1": "AQL",
+      "col_2": "0.05"
+    },
+    {
+      "col_1": "RQL",
+      "col_2": "0.15"
+    },
+    {
+      "col_1": "Bayes Factor",
+      "col_2": "188.832"
+    },
+    {
+      "col_1": "PPD Good (≤ 5 defectives in lot)",
+      "col_2": "0.889"
+    },
+    {
+      "col_1": "PPD Middle (&gt; 5 &amp; ≤ 15 defectives)",
+      "col_2": "0.110"
+    },
+    {
+      "col_1": "PPD Bad (&gt; 15 defectives in lot)",
+      "col_2": "0.001"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Bayes factor interpretation: H− denotes a proportion defective below the RQL; H+ denotes a proportion defective at or above the RQL. BF ≥ 10 (strong evidence for H−), 3 ≤ BF < 10 (moderate evidence for H−), 1/3 ≤ BF < 3 (inconclusive), 0.10 ≤ BF < 1/3 (moderate evidence for H+), BF < 0.10 (strong evidence for H+). Evidence labels use the unrounded Bayes factor and are separate from whether the selected planning target is reached."
+    }
+  ],
+  "name": "infContainer_inferenceDecisionTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "col_2",
+        "title": "Value",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Inference Decision Table"
+}

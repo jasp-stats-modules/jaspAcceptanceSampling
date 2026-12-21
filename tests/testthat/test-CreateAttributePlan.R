@@ -17,27 +17,33 @@ test_that("Create plan - plan and probability tables match", {
   # 1.1 Binomial
   options$distribution <- "binomial"
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list("Sample Size", 77, "Acceptance Number", 7))
-  prob_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]][["data"]]
-  jaspTools::expect_equal_tables(prob_table, list("AQL", 0.05, 0.9615, 0.0385, "RQL", 0.15, 0.0925, 0.9075))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]]
+  plan_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-plan")
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]]
+  prob_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-prob")
   
   # 1.2 Hypergeometric
   options$distribution <- "hypergeometric"
   options$lotSize <- 1000
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list("Sample Size", 67, "Acceptance Number", 6))
-  prob_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]][["data"]]
-  jaspTools::expect_equal_tables(prob_table, list("AQL", 0.05, 0.9564, 0.04364, "RQL", 0.15, 0.0994, 0.9006))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]]
+  plan_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-plan-2")
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]]
+  prob_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-prob-2")
   
   # 1.3 Poisson
   options$distribution <- "poisson"
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list("Sample Size", 79, "Acceptance Number", 7))
-  prob_table <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]][["data"]]
-  jaspTools::expect_equal_tables(prob_table, list("AQL", 0.05, 0.9518, 0.0482, "RQL", 0.15, 0.0963, 0.9037))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findPlanTable"]]
+  plan_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-plan-3")
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_findProbTable"]]
+  prob_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-plan-and-probability-tables-find-prob-3")
 })
 
 ##---------------------------------------------------------------
@@ -57,32 +63,25 @@ test_that("Create plan - summary table match", {
   # 2.1 Binomial
   options$distribution <- "binomial"
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  summaryTable <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTable, list(
-    0.02, 0.9601, 0.05, 0.8108, 0.06, 0.7511, 0.07, 0.6902, 0.08, 0.6299, 0.09, 0.5711, 0.1, 0.5147, 0.11, 0.4614, 0.12,
-    0.4115, 0.13, 0.3653, 0.14, 0.3227, 0.15, 0.2839, 0.16, 0.2487, 0.17, 0.217, 0.18, 0.1885, 0.19, 0.1632, 0.2, 0.1407,
-    0.21, 0.1209, 0.22, 0.1035, 0.23, 0.0883, 0.24, 0.075, 0.25, 0.0635, 0.26, 0.0535, 0.27, 0.045, 0.28, 0.0377, 0.29,
-    0.0314, 0.3, 0.0261, 0.31, 0.0216, 0.32, 0.0178, 0.33, 0.0146, 0.34, 0.012, 0.35, 0.0098))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]]
+  summaryTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-summary")
   
   # 2.2 Hypergeometric
   options$distribution <- "hypergeometric"
   options$lotSize <- 800
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  summaryTable <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTable, list(
-    0.02, 0.9618, 0.05, 0.8117, 0.06, 0.7514, 0.07, 0.6901, 0.08, 0.6291, 0.09, 0.5698, 0.1, 0.513, 0.11, 0.4593, 0.12,
-    0.4091, 0.13, 0.3626, 0.14, 0.3199, 0.15, 0.281, 0.16, 0.2457, 0.17, 0.214, 0.18, 0.1857, 0.19, 0.1604, 0.2, 0.1381,
-    0.21, 0.1184, 0.22, 0.1011, 0.23, 0.0861, 0.24, 0.073, 0.25, 0.0616, 0.26, 0.0519, 0.27, 0.0435, 0.28, 0.0363, 0.29,
-    0.0302, 0.3, 0.025, 0.31, 0.0207, 0.32, 0.017, 0.33, 0.0139, 0.34, 0.0114, 0.35, 0.0092))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]]
+  summaryTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-summary-2")
 
   # 2.3 Poisson
   options$distribution <- "poisson"
   options$proportionNonconformingStep <- 0.03
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
-  summaryTable <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTable, list(
-    0.02, 0.9538, 0.05, 0.7907, 0.08, 0.6057, 0.11, 0.4423, 0.14, 0.3128, 0.17, 0.2162, 0.2, 0.1468, 0.23, 0.0984, 0.26,
-    0.0652, 0.29, 0.0429, 0.32, 0.0279, 0.35, 0.0181))
+  snapshotTableNode <- results[["results"]][["createContainer"]][["collection"]][["createContainer_summaryTable"]]
+  summaryTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "create-plan-summary-3")
 })
 
 ##----------------------------------------------------------------
@@ -157,7 +156,6 @@ test_that("Create attribute plan - AOQ Curve match", {
   # 4.2 Hypergeometric
   options$distribution <- "hypergeometric"
   options$lotSize <- 500
-  options$sampleSize <- 100
   options$proportionNonconformingStep <- 0.05
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
   plotName <- results[["results"]][["createContainer"]][["collection"]][["createContainer_aoqCurve"]][["data"]]
@@ -167,7 +165,6 @@ test_that("Create attribute plan - AOQ Curve match", {
   # 4.3 Poisson
   options$distribution <- "poisson"
   options$lotSize <- 400
-  options$sampleSize <- 50
   options$proportionNonconformingStep <- 0.01
   results <- jaspTools::runAnalysis("CreateAttributePlan", "test.csv", options)
   plotName <- results[["results"]][["createContainer"]][["collection"]][["createContainer_aoqCurve"]][["data"]]

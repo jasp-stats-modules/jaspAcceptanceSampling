@@ -17,8 +17,9 @@ test_that("Decide lots - no dataset, lsl", {
   options$historicalSdKnown <- FALSE
   options$lowerSpecificationLimitValue <- 0.1
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(24, 1.5, 1, 0.1, 1.4, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-decision")
   lotDecisionUnknownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 
@@ -27,8 +28,9 @@ test_that("Decide lots - no dataset, lsl", {
   options$historicalSd <- 2.4
   options$lowerSpecificationLimitValue <- 0.5
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(24, 1.5, 1, 2.4, 0.5, 0.4167, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-decision-2")
   lotDecisionKnownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
 })
@@ -52,16 +54,18 @@ test_that("Decide lots - no dataset, usl", {
   # 2.1.1 Reject
   options$upperSpecificationLimitValue <- 230
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(125, 172.3, 23.7, 230, 2.435, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision")
   lotDecisionUnknownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 2.1.2 Accept
   options$upperSpecificationLimitValue <- 232
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(125, 172.3, 23.7, 232, 2.519, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-2")
   lotDecisionUnknownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 
@@ -72,16 +76,18 @@ test_that("Decide lots - no dataset, usl", {
   # 2.2.1 Reject
   options$upperSpecificationLimitValue <- 221
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(125, 172.3, 23.7, 19.5, 221, 2.497, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-3")
   lotDecisionKnownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
 
   # 2.2.2 Accept
   options$upperSpecificationLimitValue <- 222
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(125, 172.3, 23.7, 19.5, 222, 2.549, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-4")
   lotDecisionKnownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 })
@@ -106,16 +112,18 @@ test_that("Decide lots - no dataset, lsl & usl", {
   # 3.1.1 Reject
   options$lowerSpecificationLimitValue <- 17
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(785, 35.2, 8.92, 17, 60, 2.04, 2.78, 2))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-usl-decision")
   lotDecisionUnknownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 3.1.2 Accept
   options$lowerSpecificationLimitValue <- 16
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(785, 35.2, 8.92, 16, 60, 2.152, 2.78, 2))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-usl-decision-2")
   lotDecisionUnknownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 
@@ -129,16 +137,18 @@ test_that("Decide lots - no dataset, lsl & usl", {
   # 3.2.1 Reject
   options$upperSpecificationLimitValue <- 55
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(785, 35.2, 8.92, 10.12, 10, 55, 2.49, 1.956, 2))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-usl-decision-3")
   lotDecisionKnownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 3.2.2 Accept
   options$upperSpecificationLimitValue <- 56
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(785, 35.2, 8.92, 10.12, 10, 56, 2.49, 2.055, 2))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-lsl-usl-decision-4")
   lotDecisionKnownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 })
@@ -158,8 +168,9 @@ test_that("Decide lots - dataset, lsl", {
   options$historicalSdKnown <- FALSE
   options$lowerSpecificationLimitValue <- 0.1
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, -0.1887, 1.058, 0.1, -0.2728, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-decision")
   lotDecisionUnknownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
 
@@ -168,8 +179,9 @@ test_that("Decide lots - dataset, lsl", {
   options$historicalSd <- 0.1
   options$lowerSpecificationLimitValue <- 0
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(100, -0.1887, 1.058, 0.1, 0, -1.888, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-decision-2")
   lotDecisionKnownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownAccept, equals("<u>Decision:</u> <b>Reject</b> lot."))
 })
@@ -191,16 +203,18 @@ test_that("Decide lots - no dataset, usl", {
   # 5.1.1 Reject
   options$upperSpecificationLimitValue <- 7
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 0.0355, 2.903, 7, 2.399, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-5")
   lotDecisionUnknownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 5.1.2 Accept
   options$upperSpecificationLimitValue <- 8
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 0.0355, 2.903, 8, 2.744, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-6")
   lotDecisionUnknownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 
@@ -213,16 +227,18 @@ test_that("Decide lots - no dataset, usl", {
   # 5.2.1 Reject
   options$upperSpecificationLimitValue <- 6
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(100, 0.0355, 2.903, 2.5, 6, 2.386, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-7")
   lotDecisionKnownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
 
   # 5.2.2 Accept
   options$upperSpecificationLimitValue <- 7
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 0.0355, 2.903, 2.5, 7, 2.786, 2.5))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-no-dataset-usl-decision-8")
   lotDecisionKnownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 })
@@ -245,16 +261,18 @@ test_that("Decide lots - dataset, lsl & usl", {
   # 6.1.1 Reject
   options$upperSpecificationLimitValue <- 6
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 2.033, 1.532, 0, 6, 1.327, 2.589, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-usl-decision")
   lotDecisionUnknownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 6.1.2 Accept
   options$upperSpecificationLimitValue <- 7
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 2.033, 1.532, 0, 7, 1.327, 3.241, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-usl-decision-2")
   lotDecisionUnknownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionUnknownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 
@@ -268,16 +286,18 @@ test_that("Decide lots - dataset, lsl & usl", {
   # 6.2.1 Reject
   options$lowerSpecificationLimitValue <- 1
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableKnown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableKnown, list(100, 2.033, 1.532, 1.42, 1, 6, 0.7274, 2.794, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-usl-decision-3")
   lotDecisionKnownReject <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownReject, equals("<u>Decision:</u> <b>Reject</b> lot."))
   
   # 6.2.2 Accept
   options$lowerSpecificationLimitValue <- 0
   results <- jaspTools::runAnalysis("DecideVariableLots", "test.csv", options)
-  lotTableUnknown <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]][["data"]]
-  jaspTools::expect_equal_tables(lotTableUnknown, list(100, 2.033, 1.532, 1.42, 0, 6, 1.432, 2.794, 1.309))
+  snapshotTableNode <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_table"]]
+  lotTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "decide-lots-dataset-lsl-usl-decision-4")
   lotDecisionKnownAccept <- results[["results"]][["lotContainer"]][["collection"]][["lotContainer_decision_output"]][["rawtext"]]
   expect_that(lotDecisionKnownAccept, equals("<u>Decision:</u> <b>Accept</b> lot."))
 })

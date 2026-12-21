@@ -60,8 +60,8 @@ test_that("Analyze attribute plan single - plan table match", {
   options$singlePlanAverageSampleNumberCurve <- FALSE
   
   results <- jaspTools::runAnalysis("AnalyzeAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list("Sample Size", 250, "Acceptance Number", 10))
+  plan_table <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_plan_table"]]
+  jaspTools::expect_snapshot_table(plan_table, "analyze-attribute-plan-single-plan")
 })
 #################################################################################################################
 
@@ -93,8 +93,9 @@ test_that("Analyze attribute plan single - assess table match", {
   results <- jaspTools::runAnalysis("AnalyzeAttributePlan", "test.csv", options)
   assessTableTitle <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_riskTable"]][["title"]]
   expect_that(assessTableTitle, equals("Current plan <b>CAN NOT</b> meet the specified risk point(s)."))
-  assessTable <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_riskTable"]][["data"]]
-  jaspTools::expect_equal_tables(assessTable, list("AQL", 0.05, 0.95, 0.5, "RQL", 0.15, 0.1, 0.0019))
+  snapshotTableNode <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_riskTable"]]
+  assessTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-attribute-plan-single-assess")
   assessExplanation <- results[["results"]][["singleContainer"]][["collection"]][["singleContainer_explanation"]][["rawtext"]]
   expect_that(assessExplanation, equals("Probability of acceptance (0.500) at AQL (0.050) is <b>lower</b> than the required probability of acceptance (0.950) at AQL."))
 })
@@ -240,8 +241,9 @@ test_that("Analyze attribute plan multiple - plan table match", {
   
   # 2.1.1 Default table with 2 stages:
   results <- jaspTools::runAnalysis("AnalyzeAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["multContainer"]][["collection"]][["multContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list(1, 30, 30, 0, 2, 2, 30, 60, 3, 4))
+  snapshotTableNode <- results[["results"]][["multContainer"]][["collection"]][["multContainer_plan_table"]]
+  plan_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-attribute-plan-multiple-plan")
   
   # 2.1.2 Table with 6 stages:
   options$multiplePlanStagesCount <- 6
@@ -253,9 +255,9 @@ test_that("Analyze attribute plan multiple - plan table match", {
   }
   options$multiplePlanStages <- stages
   results <- jaspTools::runAnalysis("AnalyzeAttributePlan", "test.csv", options)
-  plan_table <- results[["results"]][["multContainer"]][["collection"]][["multContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(plan_table, list(1, 46, 46, 0, 3, 2, 46, 92, 1, 3, 3, 46, 138, 2, 4, 4, 46, 184, 
-                                              3, 5, 5, 46, 230, 4, 6, 6, 46, 276, 6, 7))
+  snapshotTableNode <- results[["results"]][["multContainer"]][["collection"]][["multContainer_plan_table"]]
+  plan_table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-attribute-plan-multiple-plan-2")
 })
 
 ##---------------------------------------------------------------
@@ -293,8 +295,9 @@ test_that("Analyze attribute plan Mult - assess table match", {
   results <- jaspTools::runAnalysis("AnalyzeAttributePlan", "test.csv", options)
   assessTableTitle <- results[["results"]][["multContainer"]][["collection"]][["multContainer_riskTable"]][["title"]]
   expect_that(assessTableTitle, equals("Current plan <b>CAN NOT</b> meet the specified risk point(s)."))
-  assessTable <- results[["results"]][["multContainer"]][["collection"]][["multContainer_riskTable"]][["data"]]
-  jaspTools::expect_equal_tables(assessTable, list("AQL", 0.05, 0.95, 0.1258, "RQL", 0.15, 0.1, 6e-04))
+  snapshotTableNode <- results[["results"]][["multContainer"]][["collection"]][["multContainer_riskTable"]]
+  assessTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-attribute-plan-mult-assess")
   assessExplanation <- results[["results"]][["multContainer"]][["collection"]][["multContainer_explanation"]][["rawtext"]]
   expect_that(assessExplanation, equals("Probability of acceptance (0.126) at AQL (0.050) is <b>lower</b> than the required probability of acceptance (0.950) at AQL."))
 })

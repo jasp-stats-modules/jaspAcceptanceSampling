@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "table_1_col_1": 1,
+      "table_1_col_2": 46,
+      "table_1_col_3": 46,
+      "table_1_col_4": 0,
+      "table_1_col_5": 3
+    },
+    {
+      "table_1_col_1": 2,
+      "table_1_col_2": 46,
+      "table_1_col_3": 92,
+      "table_1_col_4": 1,
+      "table_1_col_5": 3
+    },
+    {
+      "table_1_col_1": 3,
+      "table_1_col_2": 46,
+      "table_1_col_3": 138,
+      "table_1_col_4": 2,
+      "table_1_col_5": 4
+    },
+    {
+      "table_1_col_1": 4,
+      "table_1_col_2": 46,
+      "table_1_col_3": 184,
+      "table_1_col_4": 3,
+      "table_1_col_5": 5
+    },
+    {
+      "table_1_col_1": 5,
+      "table_1_col_2": 46,
+      "table_1_col_3": 230,
+      "table_1_col_4": 4,
+      "table_1_col_5": 6
+    },
+    {
+      "table_1_col_1": 6,
+      "table_1_col_2": 46,
+      "table_1_col_3": 276,
+      "table_1_col_4": 6,
+      "table_1_col_5": 7
+    }
+  ],
+  "footnotes": [],
+  "name": "multContainer_plan_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "table_1_col_1",
+        "title": "Sample",
+        "type": "integer"
+      },
+      {
+        "name": "table_1_col_2",
+        "title": "Sample Size",
+        "type": "integer"
+      },
+      {
+        "name": "table_1_col_3",
+        "title": "Cum. Sample Size",
+        "type": "integer"
+      },
+      {
+        "name": "table_1_col_4",
+        "title": "Acc. Number",
+        "type": "integer"
+      },
+      {
+        "name": "table_1_col_5",
+        "title": "Rej. Number",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Acceptance Sampling Plan"
+}

@@ -1,0 +1,35 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "col_0": null,
+      "col_1": 24,
+      "col_2": 1.309
+    }
+  ],
+  "footnotes": [],
+  "name": "analyzeVarContainer_plan_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col_0",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "col_1",
+        "title": "Sample Size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_2",
+        "title": "Critical Distance (k)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variable Sampling Plan (Standard deviation assumed to be <b>known<\/b>)"
+}

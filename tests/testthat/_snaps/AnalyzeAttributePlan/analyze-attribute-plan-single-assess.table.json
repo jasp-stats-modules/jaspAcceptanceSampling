@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col_1": "AQL",
+      "col_2": 0.05,
+      "col_3": 0.95,
+      "col_4": 0.4999999999999998
+    },
+    {
+      "col_1": "RQL",
+      "col_2": 0.15,
+      "col_3": 0.1,
+      "col_4": 0.0019098846104849284
+    }
+  ],
+  "footnotes": [],
+  "name": "singleContainer_riskTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_2",
+        "title": "Proportion Non-conforming",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_3",
+        "title": "Required P(accept)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_4",
+        "title": "Actual P(accept)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Current plan <b>CAN NOT<\/b> meet the specified risk point(s)."
+}

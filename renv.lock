@@ -937,7 +937,7 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspBase",
-      "RemoteSha": "82219ae3a95022da2ec9eff3482f83edcc24923c"
+      "RemoteSha": "24b23ebaa8f0ce1be51d9dee33cbecd07e838ffe"
     },
     "jaspGraphs": {
       "Package": "jaspGraphs",
@@ -963,7 +963,7 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspGraphs",
-      "RemoteSha": "dbfed0bee84337a700a10f2fb3277db4722715af"
+      "RemoteSha": "aa54caad3b93bc3190bed633ae8b2b3a7fa17b75"
     },
     "jquerylib": {
       "Package": "jquerylib",

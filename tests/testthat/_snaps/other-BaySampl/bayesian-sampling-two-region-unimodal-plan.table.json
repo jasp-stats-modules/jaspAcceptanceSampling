@@ -1,0 +1,78 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "bf_odds": 33.24646975044229,
+      "c": 0,
+      "n": 19,
+      "post_p": 0.9707999099677395,
+      "prior_p": 0.4999999999999999
+    },
+    {
+      "bf_odds": 31.22311956146053,
+      "c": 1,
+      "n": 30,
+      "post_p": 0.968966381479836,
+      "prior_p": 0.4999999999999999
+    },
+    {
+      "bf_odds": 30.074052635767636,
+      "c": 2,
+      "n": 40,
+      "post_p": 0.9678188097406724,
+      "prior_p": 0.4999999999999999
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Bayes factors are calculated from log probabilities; displayed probabilities may round to 0 or 1."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Prior distribution: Beta(1.242, 5.603)."
+    }
+  ],
+  "name": "planContainer_planTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "c",
+        "title": "Acceptance Number (c)",
+        "type": "integer"
+      },
+      {
+        "name": "n",
+        "title": "Lowest Sample Size (n)",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "prior_p",
+        "title": "Prior P(θ < RQL)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "post_p",
+        "title": "Posterior P(θ < RQL)",
+        "type": "number"
+      },
+      {
+        "format": "sf:3",
+        "name": "bf_odds",
+        "title": "Bayes Factor",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sampling Plans"
+}

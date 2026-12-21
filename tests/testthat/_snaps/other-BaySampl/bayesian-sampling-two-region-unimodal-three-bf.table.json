@@ -1,0 +1,125 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "BF_GB": 65.20043028013541,
+      "BF_GM": 3.7176116455197614,
+      "BF_MB": 17.538257488167424,
+      "c": 0,
+      "n": 19,
+      "post_bad": 0.0292000900322605,
+      "post_good": 0.6274622127317964,
+      "post_middle": 0.34333769723594315,
+      "prior_bad": 0.5000000000000001,
+      "prior_good": 0.1647869929350136,
+      "prior_middle": 0.33521300706498625
+    },
+    {
+      "BF_GB": 45.59926601451221,
+      "BF_GM": 1.8877020626627177,
+      "BF_MB": 24.155965560683704,
+      "c": 1,
+      "n": 30,
+      "post_bad": 0.031033618520164,
+      "post_good": 0.4663835177251005,
+      "post_middle": 0.5025828637547355,
+      "prior_bad": 0.5000000000000001,
+      "prior_good": 0.1647869929350136,
+      "prior_middle": 0.33521300706498625
+    },
+    {
+      "BF_GB": 32.543108641072344,
+      "BF_GM": 1.127608428667621,
+      "BF_MB": 28.860292113571017,
+      "c": 2,
+      "n": 40,
+      "post_bad": 0.032181190259327655,
+      "post_good": 0.3451549160051998,
+      "post_middle": 0.6226638937354725,
+      "prior_bad": 0.5000000000000001,
+      "prior_good": 0.1647869929350136,
+      "prior_middle": 0.33521300706498625
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Bayes factors are calculated from log probabilities; displayed probabilities may round to 0 or 1."
+    }
+  ],
+  "name": "planContainer_threeBFTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "c",
+        "title": "Acceptance Number (c)",
+        "type": "integer"
+      },
+      {
+        "name": "n",
+        "title": "Lowest Sample Size (n)",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "prior_good",
+        "title": "Prior P(Good)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "post_good",
+        "title": "Post P(Good)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "prior_middle",
+        "title": "Prior P(Middle)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "post_middle",
+        "title": "Post P(Middle)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "prior_bad",
+        "title": "Prior P(Bad)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "post_bad",
+        "title": "Post P(Bad)",
+        "type": "number"
+      },
+      {
+        "format": "sf:3",
+        "name": "BF_GB",
+        "title": "BF (Good vs Bad)",
+        "type": "number"
+      },
+      {
+        "format": "sf:3",
+        "name": "BF_GM",
+        "title": "BF (Good vs Middle)",
+        "type": "number"
+      },
+      {
+        "format": "sf:3",
+        "name": "BF_MB",
+        "title": "BF (Middle vs Bad)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Three-Hypothesis Bayes Factors (at d = c)"
+}

@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col_1": "AQL",
+      "col_2": 0.05,
+      "col_3": 0.9615227544275675,
+      "col_4": 0.038477245572432484
+    },
+    {
+      "col_1": "RQL",
+      "col_2": 0.15,
+      "col_3": 0.0925337815147236,
+      "col_4": 0.9074662184852764
+    }
+  ],
+  "footnotes": [],
+  "name": "createContainer_findProbTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_2",
+        "title": "Proportion Non-conforming",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_3",
+        "title": "Acceptance Probability",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_4",
+        "title": "Rejection Probability",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Acceptance Probabilities at AQL and RQL"
+}

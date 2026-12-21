@@ -294,7 +294,7 @@ test_that("BayesianSSMforAS - saved-example diagnostics and current lot are pres
   jaspTools::setPkgOption("module.dirs", normalizePath(testthat::test_path("..", "..")))
   jaspTools::setPkgOption("reinstall.modules", FALSE)
 
-  jaspFile <- testthat::test_path("jaspfiles", "other", "BaySSM.jasp")
+  jaspFile <- jaspTools::examplePath("BaySSM.jasp", source = "other")
   savedOptions <- jaspTools::analysisOptions(jaspFile)
   if (!is.null(attr(savedOptions, "analysisName")))
     savedOptions <- list(savedOptions)
@@ -319,10 +319,13 @@ test_that("BayesianSSMforAS - saved-example diagnostics and current lot are pres
     expect_true(all(c("summaryTable", "samplerDiagnostics") %in% names(results$results)))
     expect_false("predPlotNote" %in% names(results$results))
 
-    lastLot <- dataset[which.max(dataset[[opts$lotNumber]]), , drop = FALSE]
+    columns <- lapply(opts[c("lotNumber", "defectCount")], function(option) {
+      if (is.list(option)) option[["value"]] else option
+    })
+    lastLot <- dataset[which.max(dataset[[columns$lotNumber]]), , drop = FALSE]
     summary <- results$results$summaryTable$data[[1]]
-    expect_equal(summary$t, format(lastLot[[opts$lotNumber]], trim = TRUE, scientific = FALSE, digits = 15))
-    expect_equal(summary$y, lastLot[[opts$defectCount]])
+    expect_equal(summary$t, format(lastLot[[columns$lotNumber]], trim = TRUE, scientific = FALSE, digits = 15))
+    expect_equal(summary$y, lastLot[[columns$defectCount]])
     expect_true(is.finite(summary$massAQL) && summary$massAQL >= 0 && summary$massAQL <= 1)
     expect_true(is.finite(summary$massRQL) && summary$massRQL >= 0 && summary$massRQL <= 1)
     expect_true(summary$decision %in% c("Consider to Accept", "Consider to Reject", "Consider to Continue"))

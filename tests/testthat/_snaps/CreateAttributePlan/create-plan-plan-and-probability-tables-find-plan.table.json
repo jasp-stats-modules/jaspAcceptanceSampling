@@ -1,0 +1,32 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col_1": "Sample Size",
+      "col_2": 77
+    },
+    {
+      "col_1": "Acceptance Number",
+      "col_2": 7
+    }
+  ],
+  "footnotes": [],
+  "name": "createContainer_findPlanTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "col_2",
+        "title": "Value",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Generated Sampling Plan"
+}

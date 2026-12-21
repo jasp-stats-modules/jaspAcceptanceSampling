@@ -23,7 +23,7 @@ summaryTolerance <- list(massAQL = 0.005, massRQL = 0.03, pred = 3)
 test_that("BayesianSSMforAS with temperature results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "BaySSM.jasp")
+  jaspFile <- jaspTools::examplePath("BaySSM.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -68,7 +68,7 @@ test_that("BayesianSSMforAS with temperature results match", {
 test_that("BayesianSSMforAS without predictors results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "BaySSM.jasp")
+  jaspFile <- jaspTools::examplePath("BaySSM.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

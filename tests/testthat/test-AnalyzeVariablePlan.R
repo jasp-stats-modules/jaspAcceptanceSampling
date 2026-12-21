@@ -22,8 +22,9 @@ test_that("Analyze variable plan - plan table match", {
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
   varTitleKnown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]][["title"]]
   expect_that(varTitleKnown, equals("Variable Sampling Plan (Standard deviation assumed to be <b>known</b>)"))
-  varTableKnown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(varTableKnown, list(24, 1.309))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]]
+  varTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-variable-plan-plan")
   
   # 1.2 SD unknown
   options$historicalSdKnown <- FALSE
@@ -32,8 +33,9 @@ test_that("Analyze variable plan - plan table match", {
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
   varTitleUnknown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]][["title"]]
   expect_that(varTitleUnknown, equals("Variable Sampling Plan (Standard deviation assumed to be <b>unknown</b>)"))
-  varTableUnknown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]][["data"]]
-  jaspTools::expect_equal_tables(varTableUnknown, list(224, 23.45))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_plan_table"]]
+  varTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-variable-plan-plan-2")
 })
 
 ##---------------------------------------------------------------
@@ -56,18 +58,16 @@ test_that("Analyze plan - summary table match", {
   # 2.1 SD known
   options$historicalSdKnown <- TRUE
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
-  summaryTableKnown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTableKnown, list(
-    0.2, 0.3617, 0.25, 0.26, 0.3, 0.1831, 0.35, 0.1262, 0.4, 0.0849, 0.45, 0.0555, 0.5, 0.035, 0.55, 0.0212, 0.6, 0.0122, 0.65, 0.0066,
-    0.7, 0.0033, 0.75, 0.0014, 0.8, 5e-04))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_summaryTable"]]
+  summaryTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-plan-summary")
   
   # 2.2 SD unknown
   options$historicalSdKnown <- FALSE
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
-  summaryTableUnknown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(summaryTableUnknown, list(
-    0.2, 0.4664, 0.25, 0.3786, 0.3, 0.3036, 0.35, 0.2401, 0.4, 0.1867, 0.45, 0.1423, 0.5, 0.1059, 0.55, 0.0764, 0.6, 0.0532, 0.65, 0.0353,
-    0.7, 0.0221, 0.75, 0.0127, 0.8, 0.0064))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_summaryTable"]]
+  summaryTableUnknown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-plan-summary-2")
 })
 
 ##---------------------------------------------------------------
@@ -97,8 +97,9 @@ test_that("Analyze plan - assess table match", {
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
   assessTableTitle <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]][["title"]]
   expect_that(assessTableTitle, equals("Current plan <b>CAN NOT</b> meet the specified risk point(s)."))
-  assessTableKnown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]][["data"]]
-  jaspTools::expect_equal_tables(assessTableKnown, list("AQL", 0.001, 0.85, 1, "RQL", 0.09, 0.23, 0.9117))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]]
+  assessTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-plan-assess-risk")
   assessExplanation <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_explanation"]][["rawtext"]]
   expect_that(assessExplanation, equals("Probability of acceptance (0.912) at RQL (0.090) is <b>higher</b> than the required probability of acceptance (0.230) at RQL."))
 
@@ -110,8 +111,9 @@ test_that("Analyze plan - assess table match", {
   results <- jaspTools::runAnalysis("AnalyzeVariablePlan", "test.csv", options)
   assessTableTitle <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]][["title"]]
   expect_that(assessTableTitle, equals("Current plan <b>CAN </b> meet the specified risk point(s)."))
-  assessTableKnown <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]][["data"]]
-  jaspTools::expect_equal_tables(assessTableKnown, list("AQL", 0.001, 0.95, 1, "RQL", 0.09, 0.915, 0.8921))
+  snapshotTableNode <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_riskTable"]]
+  assessTableKnown <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analyze-plan-assess-risk-2")
   assessExplanation <- results[["results"]][["analyzeVarContainer"]][["collection"]][["analyzeVarContainer_explanation"]][["rawtext"]]
   expect_that(assessExplanation, equals(NULL))
 })

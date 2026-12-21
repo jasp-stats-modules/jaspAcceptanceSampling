@@ -1,0 +1,78 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col_1": 0.2,
+      "col_2": 0.466383
+    },
+    {
+      "col_1": 0.25,
+      "col_2": 0.378554
+    },
+    {
+      "col_1": 0.3,
+      "col_2": 0.303649
+    },
+    {
+      "col_1": 0.35,
+      "col_2": 0.240141
+    },
+    {
+      "col_1": 0.4,
+      "col_2": 0.18674
+    },
+    {
+      "col_1": 0.45,
+      "col_2": 0.142318
+    },
+    {
+      "col_1": 0.5,
+      "col_2": 0.105862
+    },
+    {
+      "col_1": 0.55,
+      "col_2": 0.076442
+    },
+    {
+      "col_1": 0.6,
+      "col_2": 0.0532
+    },
+    {
+      "col_1": 0.65,
+      "col_2": 0.035326
+    },
+    {
+      "col_1": 0.7,
+      "col_2": 0.022054
+    },
+    {
+      "col_1": 0.75,
+      "col_2": 0.012653
+    },
+    {
+      "col_1": 0.8,
+      "col_2": 0.006422
+    }
+  ],
+  "footnotes": [],
+  "name": "analyzeVarContainer_summaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_1",
+        "title": "Prop. Non-conforming",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col_2",
+        "title": "P(accept)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Acceptance Probabilities"
+}
